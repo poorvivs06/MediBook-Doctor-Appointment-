@@ -169,6 +169,11 @@ function Appointment() {
         userId: user?.id || null,
       });
 
+      try {
+        localStorage.setItem("medibook_last_patient_email", formData.email.trim());
+        window.dispatchEvent(new Event("medibook:appointments-updated"));
+      } catch {}
+
       setSubmittedData({
         referenceCode: record.reference_code || record.referenceCode,
         doctorName: selectedDoctor.name,

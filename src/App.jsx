@@ -13,6 +13,7 @@ import LabReports from "./LabReports";
 import HealthCard from "./HealthCard";
 import VitalsTracker from "./VitalsTracker";
 import MedicineTracker from "./MedicineTracker";
+import AppointmentReminderPopup from "./AppointmentReminderPopup";
 import { doctors as defaultDoctors, getDoctorById, getLocalizedDoctor } from "./doctorsData";
 import { AuthProvider, useAuth } from "./AuthContext";
 import { LanguageProvider, useLanguage } from "./LanguageContext";
@@ -678,6 +679,9 @@ function App() {
 
           {/* Global AI Health Symptom Checker & Doctor Matcher */}
           <SymptomChecker />
+
+          {/* Global Mobile-First Upcoming Appointment Reminder Popup */}
+          <AppointmentReminderPopup />
         </AuthProvider>
       </LanguageProvider>
     </BrowserRouter>

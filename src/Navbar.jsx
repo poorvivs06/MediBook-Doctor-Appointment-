@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 import { useLanguage } from "./LanguageContext";
@@ -14,6 +14,7 @@ import {
   Home,
   Menu,
   X,
+  Bell,
 } from "lucide-react";
 import "./Navbar.css";
 
@@ -22,6 +23,19 @@ export default function Navbar() {
   const { language, setLanguage, t, languages } = useLanguage();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [reminderCount, setReminderCount] = useState(0);
+
+  useEffect(() => {
+    const onCount = (e) => {
+      setReminderCount(e.detail?.count || 0);
+    };
+    window.addEventListener("medibook:reminder-count", onCount);
+    return () => window.removeEventListener("medibook:reminder-count", onCount);
+  }, []);
+
+  const handleOpenReminder = () => {
+    window.dispatchEvent(new Event("medibook:open-reminder"));
+  };
 
   const handleLogout = async () => {
     await logout();
@@ -94,6 +108,18 @@ export default function Navbar() {
       </div>
 
       <div className="nav-buttons">
+        {/* Appointment Alert Bell */}
+        <button
+          type="button"
+          onClick={handleOpenReminder}
+          className={`nav-bell-btn ${reminderCount > 0 ? "has-alerts" : ""}`}
+          title="Appointment Reminder Alerts"
+          aria-label="Open Appointment Reminder Alerts"
+        >
+          <Bell size={16} />
+          {reminderCount > 0 && <span className="nav-bell-badge">{reminderCount}</span>}
+        </button>
+
         {/* Multi-Language Selector */}
         <div className="lang-picker-wrapper" title="Change Language">
           <Globe size={14} className="lang-icon" />

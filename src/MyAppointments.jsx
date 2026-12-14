@@ -116,6 +116,15 @@ export default function MyAppointments() {
       setFilterEmail(user.email);
     }
     loadAppointments();
+
+    const syncAppointments = () => {
+      try {
+        setCheckedInIds(JSON.parse(localStorage.getItem("medibook_checked_in_apts") || "[]"));
+      } catch {}
+      loadAppointments();
+    };
+    window.addEventListener("medibook:appointments-updated", syncAppointments);
+    return () => window.removeEventListener("medibook:appointments-updated", syncAppointments);
   }, [user]);
 
   const handleCancel = async (apt) => {
